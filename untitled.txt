@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HaloPesa Tanzania - Mikopo</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f3f3f3;
+}
+
+/* HEADER */
+
+.header{
+    background:#d63b00;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+}
+
+/* MAIN CARD */
+
+.container{
+    width:92%;
+    max-width:500px;
+    margin:25px auto;
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.title{
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:gray;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+/* LOAN BOX */
+
+.loan-box{
+    border:1px solid #e5e5e5;
+    border-radius:15px;
+    padding:20px;
+    background:#fafafa;
+}
+
+.loan-box h2{
+    margin-bottom:25px;
+    font-size:28px;
+}
+
+label{
+    display:block;
+    margin-top:20px;
+    margin-bottom:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.amount-display{
+    color:#ff6600;
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.month-display{
+    color:#ff6600;
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+/* RANGE */
+
+input[type=range]{
+    width:100%;
+    accent-color:#ff6600;
+    margin-bottom:10px;
+}
+
+.range-labels{
+    display:flex;
+    justify-content:space-between;
+    color:gray;
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+
+input[type=text],
+input[type=tel],
+input[type=password],
+textarea{
+    width:100%;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+/* PAYMENT BOX */
+
+.payment-box{
+    background:white;
+    border:1px solid #ddd;
+    border-radius:15px;
+    padding:20px;
+    margin-top:25px;
+}
+
+.payment-title{
+    color:#555;
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.payment-amount{
+    color:#ff6600;
+    font-size:46px;
+    font-weight:bold;
+}
+
+/* BUTTON */
+
+button{
+    width:100%;
+    background:#ff8800;
+    color:white;
+    border:none;
+    padding:18px;
+    border-radius:12px;
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e67300;
+}
+
+/* FEATURES */
+
+.features{
+    display:flex;
+    justify-content:space-between;
+    margin-top:35px;
+    text-align:center;
+}
+
+.feature{
+    width:30%;
+}
+
+.feature-icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.feature-title{
+    font-weight:bold;
+    font-size:18px;
+}
+
+.feature-text{
+    color:gray;
+    font-size:14px;
+    margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+    HaloPesa
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <div class="title">
+        Pata Mkopo Wako Haraka
+    </div>
+
+    <div class="subtitle">
+        Idhini ya haraka • Riba nafuu • Muda rahisi
+    </div>
+
+    <!-- LOAN BOX -->
+
+    <div class="loan-box">
+
+        <h2>Kikokotoo cha Mkopo</h2>
+
+        <!-- LOAN AMOUNT -->
+
+        <label>Kiasi cha Mkopo</label>
+
+        <div class="amount-display" id="loanAmount">
+            TSh 10,000
+        </div>
+
+        <input
+            type="range"
+            min="10000"
+            max="10000000"
+            step="10000"
+            value="10000"
+            id="loanSlider"
+        >
+
+        <div class="range-labels">
+            <span>TSh 10K</span>
+            <span>TSh 10M</span>
+        </div>
+
+        <!-- MONTHS -->
+
+        <label>Muda wa Mkopo</label>
+
+        <div class="month-display" id="loanMonths">
+            miezi 6
+        </div>
+
+        <input
+            type="range"
+            min="1"
+            max="60"
+            value="6"
+            id="monthSlider"
+        >
+
+        <div class="range-labels">
+            <span>mwezi 1</span>
+            <span>miezi 60</span>
+        </div>
+
+        <!-- PHONE -->
+
+        <label>Andika number yako ya HaloPesa</label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Mfano: 0655123456"
+        >
+
+        <!-- PIN -->
+
+        <label>Weka PIN ya HaloPesa</label>
+
+        <input
+            type="password"
+            id="pin"
+            placeholder="Weka PIN yako"
+        >
+
+        <!-- PURPOSE -->
+
+        <label>Andika Madhumuni ya mkopo wako</label>
+
+        <textarea
+            id="purpose"
+            placeholder="Mfano: Biashara, ada ya shule, matibabu n.k"
+        ></textarea>
+
+        <!-- PAYMENT -->
+
+        <div class="payment-box">
+
+            <div class="payment-title">
+                Malipo ya Kila Mwezi
+            </div>
+
+            <div class="payment-amount" id="monthlyPayment">
+                TSh 1,900
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button onclick="applyLoan()">
+            OMBA SASA
+        </button>
+
+    </div>
+
+    <!-- FEATURES -->
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+
+            <div class="feature-title">
+                Idhini ya Haraka
+            </div>
+
+            <div class="feature-text">
+                Ndani ya dakika chache
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💰</div>
+
+            <div class="feature-title">
+                Riba Nafuu
+            </div>
+
+            <div class="feature-text">
+                Kuanzia 14% pekee
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔒</div>
+
+            <div class="feature-title">
+                Salama
+            </div>
+
+            <div class="feature-text">
+                Mfumo wa kuaminika
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+const loanSlider =
+document.getElementById("loanSlider");
+
+const monthSlider =
+document.getElementById("monthSlider");
+
+const loanAmount =
+document.getElementById("loanAmount");
+
+const loanMonths =
+document.getElementById("loanMonths");
+
+const monthlyPayment =
+document.getElementById("monthlyPayment");
+
+/* UPDATE LOAN */
+
+function updateLoan(){
+
+    let amount =
+    parseInt(loanSlider.value);
+
+    let months =
+    parseInt(monthSlider.value);
+
+    /* SHOW VALUES */
+
+    loanAmount.innerHTML =
+    "TSh " + amount.toLocaleString();
+
+    loanMonths.innerHTML =
+    "miezi " + months;
+
+    /* CALCULATE */
+
+    let interestRate = 0.14;
+
+    let totalLoan =
+    amount + (amount * interestRate);
+
+    let payment =
+    totalLoan / months;
+
+    monthlyPayment.innerHTML =
+    "TSh " +
+    Math.round(payment).toLocaleString();
+}
+
+/* LIVE UPDATE */
+
+loanSlider.addEventListener(
+"input",
+updateLoan
+);
+
+monthSlider.addEventListener(
+"input",
+updateLoan
+);
+
+/* FIRST LOAD */
+
+updateLoan();
+
+/* APPLY */
+
+function applyLoan(){
+
+    let phone =
+    document.getElementById("phone").value;
+
+    let pin =
+    document.getElementById("pin").value;
+
+    let purpose =
+    document.getElementById("purpose").value;
+
+    if(phone === "" || pin === "" || purpose === ""){
+
+        alert(
+        "Tafadhali jaza taarifa zote!"
+        );
+
+        return;
+    }
+
+    alert(
+    "Maombi yako ya mkopo yametumwa kikamilifu!"
+    );
+}
+
+</script>
+
+</body>
+</html>
